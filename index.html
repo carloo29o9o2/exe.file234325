@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITY CYBER SYSTEM v10.0</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #1e1e1e;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,255,136,0.2);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        .bank-info {
+            background: #2b2b2b;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: #00ff88;
+        }
+        .alert-box {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff4444;
+            color: #ff6666;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        input[type="text"], select {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #00ff88;
+            border-radius: 5px;
+            background: #2b2b2b;
+            color: #fff;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #00ff88;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #00cc6a;
+        }
+        .quest-card {
+            border: 1px solid #333;
+            padding: 15px;
+            border-radius: 8px;
+            background: #252525;
+            margin-top: 15px;
+        }
+        .wire-btn {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 5px;
+            border: 1px solid #00ff88;
+            background: #121212;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .wire-active {
+            background: #00ff88;
+            color: #000;
+        }
+        code {
+            background: #000;
+            color: #00ff88;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- 1. შესასვლელი ეკრანი -->
+    <div id="start-screen">
+        <h2>CITY CYBER SYSTEM v10.0</h2>
+        <p>შეიყვანეთ სახელი და გვარი:</p>
+        <input type="text" id="user-fullname" placeholder="მაგ: გიორგი">
+        
+        <p>აირჩიეთ თქვენი როლი:</p>
+        <button onclick="startGame('hacker')">🏴‍☠️ ჰაკერი</button>
+        <button onclick="startGame('programmer')">🛡️ პროგრამისტი</button>
+    </div>
+
+    <!-- 2. თამაშის და ქუესთების ეკრანი -->
+    <div id="game-screen" class="hidden">
+        <div class="bank-info">
+            🏛️ ბანკის ბიუჯეტი: <span>40,000,000</span>$
+        </div>
+
+        <div class="alert-box">
+            ⚠️ <strong>შეტყობინება:</strong> <span id="alert-msg">პოლიცია ცდილობს თქვენი ადგილმდებარეობის დადგენას!</span>
+        </div>
+
+        <h3 id="quest-number">ქუესთი 1/10</h3>
+        <div id="quest-content"></div>
+        <p id="error-msg" style="color: #ff5555; display: none; margin-top: 10px;">❌ არასწორია! სცადეთ თავიდან.</p>
+    </div>
+
+    <!-- 3. პროგრამისტის მოგების ეკრანი -->
+    <div id="win-programmer" class="hidden">
+        <h1>🎉 გილოცავთ! 🎉</h1>
+        <p>თქვენ შეძელით ყველა ქუესთის წარმატებით შესრულება!<br><br>
+        საუკეთესო მუშაობისთვის და ქალაქის უსაფრთხოების დაცვისთვის ბიუჯეტიდან ჩაგერიცხათ:</p>
+        <h2 style="color: #00ff88;">💰 15,000,000 $</h2>
+        <p>ქალაქი სრულიად უსაფრთხოდაა თქვენი წყალობით!</p>
+    </div>
+
+    <!-- 4. ჰაკერის მოგების ეკრანი (კრიპტო მილიონერი) -->
+    <div id="win-hacker" class="hidden">
+        <h2>🏝️ კრიპტო მილიონერის პანელი</h2>
+        <p>თქვენ აურიეთ გზა პოლიციას, გათიშეთ სისტემა და მოიპოვეთ სრული თავისუფლება!</p>
+        <div class="bank-info">💰 თქვენი ბალანსი: <strong>15,000,000 $</strong></div>
+        <div style="text-align: left; margin-top: 15px;">
+            <p>🏎️ სპორტული მანქანა (Bugatti) - <span style="color: #00ff88;">✔ ნაყიდია</span></p>
+            <p>🏰 ფუფუნების ვილა (Batumi Beach) - <span style="color: #00ff88;">✔ ნაყიდია</span></p>
+            <p>🏝️ პირადი კუნძული (Tropical Island) - <span style="color: #00ff88;">✔ ნაყიდია</span></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let activeRole = "";
+let currentIdx = 0;
+let wireSelection = "";
+
+const questBase = {
+    hacker: [
+        { title: "ქუესთი 1/10", desc: "ჩაწერეთ ბრძანება სერვერის დასასკანირებლად: <code>scan -ip 192.168.1.100</code>", type: "text", ans: "scan -ip 192.168.1.100" },
+        { title: "ქუესთი 2/10", desc: "აირჩიეთ ღია პორტი შეტევისთვის:", type: "select", opts: ["-- აირჩიეთ --", "Port 21", "Port 80", "Port 8080"], ans: "Port 8080" },
+        { title: "ქუესთი 3/10", desc: "გათიშეთ ფაირვოლი ღილაკზე დაჭერით:", type: "button", btnText: "DISABLE_FIREWALL" },
+        { title: "ქუესთი 4/10", desc: "შეაერთეთ სადენები: დააჭირეთ 'Кრიპტო ჩიპს' და შემდეგ 'ბანკის სერვერს'", type: "wires", left: "Кრიპტო ჩიპი", right: "ბანკის სერვერი" },
+        { title: "ქუესთი 5/10", desc: "ჩაწერეთ SQL ინექციის კოდი: <code>' OR '1'='1</code>", type: "text", ans: "' OR '1'='1" },
+        { title: "ქუესთი 6/10", desc: "აირჩიეთ პოლიციის ჩახშობის სიხშირე:", type: "select", opts: ["-- აირჩიეთ --", "100 MHz", "433.92 MHz", "900 MHz"], ans: "433.92 MHz" },
+        { title: "ქუესთი 7/10", desc: "გაუშვით DDoS შეტევა:", type: "button", btnText: "START_DDOS_ATTACK" },
+        { title: "ქუესთი 8/10", desc: "შეიყვანეთ მიმდინარე წელი 4-ნიშნა PIN-ის სახით:", type: "text", ans: "2026" },
+        { title: "ქუესთი 9/10", desc: "ჩაწერეთ ექსპლოიტის ბრძანება: <code>python exploit.py --transfer</code>", type: "text", ans: "python exploit.py --transfer" },
+        { title: "ქუესთი 10/10", desc: "წაშალეთ სისტემური ლოგები:", type: "button", btnText: "CLEAR_SYSTEM_LOGS" }
+    ],
+    programmer: [
+        { title: "ქუესთი 1/10", desc: "ჩაწერეთ ჰაკერის IP-ის დასაბლოკი ბრძანება: <code>block-ip 192.168.1.100</code>", type: "text", ans: "block-ip 192.168.1.100" },
+        { title: "ქუესთი 2/10", desc: "აირჩიეთ მავნე პროცესი გასათიშად:", type: "select", opts: ["-- აირჩიეთ --", "system.exe", "trojan_stealer.exe", "explorer.exe"], ans: "trojan_stealer.exe" },
+        { title: "ქუესთი 3/10", desc: "ჩართეთ ღრმა ანტივირუსული სკანირება:", type: "button", btnText: "ENABLE_ANTIVIRUS_SCAN" },
+        { title: "ქუესთი 4/10", desc: "შეაერთეთ სარეზერვო ხაზი: 'მთავარი ბაზა' -> 'Backup სერვერი'", type: "wires", left: "მთავარი ბაზა", right: "Backup სერვერი" },
+        { title: "ქუესთი 5/10", desc: "ჩაწერეთ სწორი პირობა: <code>if (access == true)</code>", type: "text", ans: "if (access == true)" },
+        { title: "ქუესთი 6/10", desc: "აირჩიეთ დაცვის დონე:", type: "select", opts: ["-- აირჩიეთ --", "Low", "Medium", "Strict 2FA Protocol"], ans: "Strict 2FA Protocol" },
+        { title: "ქუესთი 7/10", desc: "გადატვირთეთ ფაირვოლი: <code>systemctl restart firewall</code>", type: "text", ans: "systemctl restart firewall" },
+        { title: "ქუესთი 8/10", desc: "შეიყვანეთ უსაფრთხოების გასაღები: <code>SECURE_KEY_2026</code>", type: "text", ans: "SECURE_KEY_2026" },
+        { title: "ქუესთი 9/10", desc: "დააყენეთ მოთხოვნების ლიმიტი:", type: "button", btnText: "SET_RATE_LIMIT" },
+        { title: "ქუესთი 10/10", desc: "გააქტიურეთ მთავარი დაცვის პროტოკოლი:", type: "button", btnText: "ACTIVATE_SIGMA_DEFENSE" }
+    ]
+};
+
+function startGame(role) {
+    const name = document.getElementById("user-fullname").value.trim();
+    if (name === "") {
+        alert("გთხოვთ, შეიყვანოთ სახელი და გვარი!");
+        return;
+    }
+    
+    activeRole = role;
+    currentIdx = 0;
+    
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("game-screen").classList.remove("hidden");
+    
+    if (role === "programmer") {
+        document.getElementById("alert-msg").innerText = "ჰაკერები ცდილობენ ბანკის სერვერის გატეხვას!";
+    }
+    
+    renderCurrentQuest();
+}
+
+function renderCurrentQuest() {
+    document.getElementById("error-msg").style.display = "none";
+    const list = questBase[activeRole];
+    
+    if (currentIdx >= list.length) {
+        document.getElementById("game-screen").classList.add("hidden");
+        if (activeRole === "programmer") {
+            document.getElementById("win-programmer").classList.remove("hidden");
+        } else {
+            document.getElementById("win-hacker").classList.remove("hidden");
+        }
+        return;
+    }
+    
+    const q = list[currentIdx];
+    document.getElementById("quest-number").innerText = q.title;
+    const container = document.getElementById("quest-content");
+    
+    let html = <div class="quest-card"><p>${q.desc}</p>;
+    
+    if (q.type === "text") {
+        html += <input type="text" id="quest-in" placeholder="ჩაწერეთ..."><br><button onclick="validateText('${q.ans}')">დადასტურება</button>;
+    } else if (q.type === "select") {
+        let opts = q.opts.map(o => <option value="${o}">${o}</option>).join("");
+        html += <select id="quest-sel">${opts}</select><br><button onclick="validateSelect('${q.ans}')">არჩევა</button>;
+    } else if (q.type === "button") {
+        html += <button onclick="nextStep()">${q.btnText}</button>;
+    } else if (q.type === "wires") {
+        wireSelection = "";
+        html += `
+            <div>
+                <span class="wire-btn" onclick="clickWireLeft(this, '${q.left}')">${q.left}</span>
+            </div>
+            <div style="margin-top:10px;">
+                <span class="wire-btn" onclick="clickWireRight('${q.left}', '${q.right}', '${q.right}')">${q.right}</span>
+            </div>
+        `;
+    }
+    
+    html += </div>;
+    container.innerHTML = html;
+}
+
+function validateText(target) {
+    const val = document.getElementById("quest-in").value.trim();
+    if (val === target) { nextStep(); } else { showError(); }
+}
+
+function validateSelect(target) {
+    const val = document.getElementById("quest-sel").value;
+    if (val === target) { nextStep(); } else { showError(); }
+}
+
+function clickWireLeft(el, val) {
+    document.querySelectorAll('.wire-btn').forEach(b => b.classList.remove('wire-active'));
+    el.classList.add('wire-active');
+    wireSelection = val;
+}
+
+function clickWireRight(reqLeft, reqRight, clickedRight) {
+    if (wireSelection === reqLeft && clickedRight === reqRight) {
+        nextStep();
+    } else {
+        showError();
+    }
+}
+
+function showError() {
+    document.getElementById("error-msg").style.display = "block";
+}
+
+function nextStep() {
+    currentIdx++;
+    renderCurrentQuest();
+}
+</script>
+
+</body>
+</html>
